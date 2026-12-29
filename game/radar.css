@@ -1,0 +1,40 @@
+@import url('./dispatch.css');
+/* Keep the compass rim clear of the moving map underneath it. */
+body #city #radar:not(.open){
+  width:clamp(155px,16vw,221px);border-radius:50%;aspect-ratio:1;
+  border:2px solid #a5cbd48f;box-shadow:0 0 0 3px #03101ca6,0 7px 21px #010913b0;background:#03101c;
+}
+body[data-mode=touch] #city #radar:not(.open){width:clamp(102px,24vmin,148px)}
+#city #radar #map{display:block;width:100%;height:auto;aspect-ratio:1}
+body #city #radar.open{
+  width:min(92vw,67vh,780px);top:45%;border:1px solid #87c1d084;border-radius:9px;
+  background:#071623;box-shadow:0 0 0 160vmax #010a14cf,0 14px 54px #0009;
+}
+#city #radar.open .mapTop,#city #radar.open .mapLegend{
+  color:#e6f2f9;line-height:1.25;background:#091d2c;padding:clamp(8px,1.35vh,14px) 4%;
+  gap:8px;font-size:clamp(12px,1.7vh,17px)
+}
+#city #radar.open .mapTop{border-bottom:1px solid #294258;text-transform:uppercase}
+#city #radar.open .mapTop span{color:#ffca7c;text-transform:none}
+#city #radar.open .mapLegend{border-top:1px solid #294258}
+#city #radar.picking #map{cursor:crosshair}
+#city #radar.picking .mapTop{color:#8af2ff}
+body[data-state=city]:has(#radar.open) #comms{bottom:1%;max-width:90vw}
+@media (orientation:portrait){
+  body #city #radar.open{width:min(93vw,62vh);top:44%}
+}
+@media (orientation:landscape) and (max-height:600px){
+  body #city #radar.open{
+    --size:min(72vh,60vw);
+    width:calc(var(--size) + 139px);display:grid;grid-template-columns:var(--size) auto;
+    grid-template-rows:auto 1fr;top:43%
+  }
+  #city #radar.open #map{grid-area:1 / 1 / 3 / 2}
+  #city #radar.open .mapTop,#city #radar.open .mapLegend{
+    flex-direction:column;align-items:flex-start;padding:12px 10px;font-size:12px;text-align:left
+  }
+  #city #radar.open .mapLegend{justify-content:center;gap:14px}
+  #city #radar.open .mapTop{border:0}
+  #city #radar.open .mapTop span{font-size:14px}
+  body[data-mode=touch] #city #radar:not(.open){width:clamp(87px,25vmin,108px)}
+}

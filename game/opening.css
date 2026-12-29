@@ -1,0 +1,18 @@
+/* The loader has a dedicated video layer. District changes still use the level artwork. */
+#opening{display:none}
+body[data-boot] #opening{display:block;position:absolute;inset:0;background:#040b13;overflow:hidden;z-index:0}
+body[data-boot] #loadScreen:before,body[data-boot] #loadScreen:after,body[data-boot] .introMark,
+body[data-boot] #loadScreen :is(#loadTag,#loadTitle,#loadLine){display:none}
+#opening video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#opening:before{content:"";position:absolute;inset:-10%;background:center/cover url(art/opening.jpg);filter:blur(46px) brightness(.24)}
+#opening:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0008 0%,transparent 14%,transparent 77%,#010913e6 100%)}
+#opening nav{position:absolute;top:max(3.4vh,12px);right:4vw;display:flex;gap:8px;z-index:3}
+#opening nav button{padding:7px 13px;min-height:36px;color:#eaf4fc;border:1px solid #e8f9ff4d;background:#07101bbd;text-transform:uppercase;font:600 clamp(12px,1.12vw,16px) var(--rail);letter-spacing:.1em}
+#opening nav button:is(:hover,:focus-visible){color:#ffca76;border-color:#ffca76}
+body[data-boot] #loadScreen .loadBottom{bottom:max(2.8vh,14px);z-index:2;left:5vw;right:5vw;pointer-events:none}
+body[data-boot] .loadBase{margin-top:0;color:#c9dbe5;font-size:clamp(11px,1.16vw,15px)}
+body[data-boot] #rail{height:2px;margin-top:7px}
+#opening.finished video{animation:linger19 16s ease-out forwards}
+@keyframes linger19{to{transform:scale(1.038)}}
+@media(max-aspect-ratio:1/1){#opening video{width:140%;left:-20%}#opening nav{top:6vh;right:5vw}body[data-boot] #loadScreen .loadBottom{bottom:7vh}}
+@media(prefers-reduced-motion:reduce){#opening.finished video{animation:none}}

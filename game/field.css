@@ -1,0 +1,28 @@
+#terminal{color:var(--snow);width:min(540px,94vw);padding:0;margin:auto;background:linear-gradient(140deg,#142b39,#06111bf7 79%);border:1px solid #61869677;border-top:3px solid var(--amber);box-shadow:0 32px 90px #000b;max-height:94dvh;overscroll-behavior:contain;overflow:auto;touch-action:pan-y}
+#terminal::backdrop{background:#000812ba;backdrop-filter:blur(6px)}
+#terminal form{padding:clamp(15px,4vmin,38px);text-align:left}
+#terminal header{display:flex;justify-content:space-between;align-items:center;color:var(--amber);text-transform:uppercase;font:600 15px var(--rail);letter-spacing:.16em}
+#terminal button.exit{background:none;border:0;font:24px var(--copy);padding:1px 9px}
+#terminal h2{font:600 clamp(31px,5vmin,48px)/1 var(--rail);margin:.38em 0}
+#terminal p,#terminal aside{font:500 clamp(15px,2vmin,18px)/1.44 var(--copy);color:#dcebf1;letter-spacing:0;margin:0 0 20px}
+#terminal aside{color:#ffc680;margin:15px 0}#terminal aside:empty{display:none}
+#terminal .answers{display:grid;gap:7px}
+#terminal .answers button{display:flex;align-items:center;gap:13px;padding:10px 12px;background:#99c9de10;color:white;border:1px solid #8caebe55;text-transform:none;letter-spacing:.01em;text-align:left;font:500 clamp(15px,2vmin,18px) var(--copy)}
+#terminal .answers b{font:600 16px var(--rail);min-width:25px;padding:3px;text-align:center;color:#8cdbfb;border:1px solid #75cce366}
+#terminal .answers button:disabled{opacity:.5}
+#terminal .answers button:is(:focus-visible,:hover),#terminal.verified .answers button{background:#ffb244;color:#10171a;outline:none}
+#terminal .answers button:is(:focus-visible,:hover) b,#terminal.verified .answers b{color:inherit;border-color:#23262174}
+#city #orders{pointer-events:auto;cursor:pointer}
+#orders .log{display:block;font:600 13px var(--rail);letter-spacing:.12em;color:#9edff8;margin-top:7px;text-transform:uppercase}
+#city #promptCity{line-height:1.35}
+#city:has(#radar.open) :is(#cityTouch,#orders,#countdown,#pin,#promptCity,#speed),body:has(#terminal[open]) #city{visibility:hidden}
+@media(max-height:500px){#terminal form{padding:9px 18px}#terminal h2{font-size:27px;margin:.1em 0 .3em}#terminal p{margin-bottom:9px}#terminal .answers button{padding:5px 8px}#terminal aside{margin:6px 0}#orders .log{font-size:11px;margin-top:3px}}
+
+body #city button#radar{transition:none}
+
+#terminal .answers button.matched{opacity:1;color:#8af2ce;background:#135d5138}
+#terminal .answers button.matched:after{content:'✓';margin-left:auto}
+#terminal .tuner{display:grid;gap:8px;background:#010d18;box-shadow:inset 0 0 0 1px #445563;padding:14px;margin-bottom:14px}
+.tuner output{font:600 26px var(--rail);color:#ffbd68}.tuner.locked output{color:#82ffda}
+#terminal .tuner input{width:100%;height:28px;accent-color:#ffc25f;touch-action:none;cursor:pointer}
+#terminal .tuner small{color:#9bbcd3}

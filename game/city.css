@@ -1,0 +1,219 @@
+#next,#resume{width:min(325px,100%);margin:6px 0;min-height:43px}
+#resume{display:block;color:var(--warm)}
+#next:not([hidden])+#again{background:#07131edc;border:1px solid #99b0c766;color:white;font-size:15px;min-height:41px}
+#city,#orders,#speed,#entry,#promptCity,#pin,#comms,#radar,#stick,#cityTouch button{position:absolute}
+#city{inset:0;pointer-events:none;text-shadow:0 2px 6px #030914}
+#orders{top:var(--top);left:var(--edge);background:linear-gradient(108deg,#04121fee,#04142396);border-left:3px solid var(--warm);padding:13px 20px;width:min(350px,51vw)}
+#act,#comms b,#entry b,#speed{color:#ffd085;font:600 12px Consolas;letter-spacing:.12em}
+#orders h3{margin:5px 0;font-size:clamp(18px,1.6vw,27px);line-height:1.13;letter-spacing:-.025em}
+#where{font-size:14px;color:#d6e4ec}
+#pin{transform:translate(-50%,-50%);text-align:center;color:#ffdc96}
+#pin i{display:block;width:16px;height:16px;margin:auto;border:3px solid #ffcb66;background:#aa440777;transform:rotate(45deg);box-shadow:0 0 12px #fc7427}
+#pin b,#promptCity,#comms{background:#030d19de;border-radius:4px}
+#pin b{display:inline-block;margin-top:8px;padding:4px 7px;font-size:13px;white-space:nowrap}
+#radar{bottom:6%;left:var(--edge);width:clamp(144px,16vw,214px);padding:0;background:#04111edf;border-radius:8%;box-shadow:0 10px 60px #0008;overflow:hidden}
+#map{width:100%;display:block}
+#radar.open{z-index:7;width:min(82vw,78vh);bottom:50%;left:50%;transform:translate(-50%,50%);background:#031321}
+#promptCity,#comms,#entry{bottom:6%;left:50%;transform:translateX(-50%);width:max-content;max-width:58%;text-align:center;padding:10px 17px;font-weight:600;pointer-events:none}
+#comms{bottom:15%;max-width:min(670px,60%);font-size:clamp(15px,2vh,22px);line-height:1.4;z-index:3}
+#comms b,#entry b{display:block;margin-bottom:5px}
+#speed{bottom:7%;right:var(--edge);font-size:15px;white-space:pre-line;text-align:right;line-height:1.6}
+#entry{bottom:45%;text-shadow:0 2px 9px black;background:#06101eba;max-width:90%;padding:18px 40px}
+#cityTouch{display:none}
+body[data-mode=touch] #cityTouch{display:block}
+#cityTouch button,#stick{bottom:6%;width:66px;height:66px;border-radius:50%;padding:0;border:1px solid #bbddff9a}
+#stick{left:5%;pointer-events:auto;width:102px;height:102px;background:#030e2075}
+#stick i{width:44px;height:44px;background:#dbf3ffb2;display:block;border-radius:50%;margin:28px}
+#swap{right:5%}#use{right:calc(5% + 72px);color:#111;background:#ffbf6d}#low{right:5%;bottom:calc(6% + 72px)!important}
+body[data-mode=touch] #radar{width:97px;bottom:auto;top:calc(var(--top) + 51px);left:auto;right:4%}
+body[data-mode=touch] #radar.open{width:min(74vw,70vh);left:50%;top:50%;transform:translate(-50%,-50%)}
+body[data-mode=touch] #speed{top:var(--top);bottom:auto;right:32%;font-size:11px}
+body[data-mode=touch] #promptCity{max-width:43%;font-size:12px}
+body[data-mode=touch] #comms{bottom:30%;max-width:55%}
+@media(max-width:760px),(max-height:520px){
+#orders{padding:8px;width:46vw}#where{font-size:12px}#act{font-size:10px}#orders h3{font-size:16px}
+#comms{font-size:14px;padding:6px 10px}#speed{display:none}
+#entry{font-size:15px}#entry h2{font-size:23px}
+#next,#resume,#next:not([hidden])+#again{margin:2px 0;min-height:36px}
+}
+@media(orientation:portrait){body[data-mode=touch] #promptCity{bottom:24%;max-width:94%}#orders{width:57vw}body[data-mode=touch] #comms{max-width:88%;bottom:34%}}
+@media(max-height:460px){body[data-mode=touch] #radar:not(.open){width:75px}#dialog p{margin-bottom:6px}#dialog button{min-height:35px}}
+
+
+body[data-state=ready] #comms{bottom:auto;top:19%;max-width:74%;font-size:15px}
+body[data-state=city] #promptCity{font-size:13px}
+body[data-state=city]:has(#entry:not([hidden])) #options{display:none}
+body[data-state=city]:has(#city[hidden]) #options{display:none}
+body[data-state=city] #entry{bottom:48%}
+body[data-state=city] #comms{bottom:17%}
+@media(max-width:750px),(max-height:520px){
+body[data-mode=touch][data-state=city] #comms{bottom:33%;max-width:52%}
+body[data-state=ready] #comms{top:20%;font-size:13px}
+}
+#cityTouch #use:disabled{cursor:default;opacity:.45;background:#112437;color:#d5e9fd}
+#cityTouch #low.held{background:#88def5;color:#07131e}
+#promptCity.alarm{background:#7e180dec;color:#ffebe0}
+#radar{pointer-events:auto}
+#pin b{font-variant-numeric:tabular-nums}
+#city:has(#radar.open) #pin{visibility:hidden}
+body[data-mode=touch] #city #pin{top:max(34%,110px)}
+@media(orientation:portrait){
+ body[data-mode=touch][data-state=city] #comms{bottom:33%;max-width:92%}
+ body[data-mode=touch] #city #orders{width:55vw}
+
+}
+@media(max-height:440px){
+ #city #orders{max-width:42vw}#orders h3{margin:2px 0}
+ body[data-mode=touch][data-state=city] #comms{bottom:16%;max-width:50%;font-size:12px}
+ body[data-mode=touch][data-state=city] #promptCity{bottom:4%;padding:5px}
+ body[data-mode=touch] #cityTouch button{width:55px;height:55px;font-size:12px}
+ body[data-mode=touch] #use{right:calc(5% + 60px)}
+ body[data-mode=touch] #cityTouch #low{bottom:calc(6% + 60px)!important}
+}
+
+
+@media(orientation:landscape) and (max-height:550px){
+ body[data-state=ready] #comms{top:2%;max-width:48%;padding:6px 8px;font-size:12px;line-height:1.25;text-wrap:balance}
+ body[data-state=ready] #comms b,body[data-state=city] #comms b{display:none}
+ body[data-mode=touch][data-state=city] #comms{bottom:12.4%;max-width:53%;font-size:12px;line-height:1.25;text-wrap:balance}
+}
+
+/* Reserve the top strip for dispatch. Leave the three targets exposed. */
+body[data-state=ready] #comms{top:var(--top);max-width:min(46vw,670px);font-size:clamp(12px,1.25vw,16px);line-height:1.18;padding:8px 13px;text-wrap:balance}
+body[data-state=ready] #comms b{display:none}
+#countdown{position:absolute;top:var(--top);left:50%;transform:translateX(-50%);font:700 15px/1.3 Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.07em;white-space:pre;background:#081623ef;color:#ffdc96;border-bottom:2px solid #e9ac54;padding:9px 13px;border-radius:4px}
+#countdown.urgent{color:#fff1da;background:#961f10ed}
+body[data-state=city]:has(#radar.open) #orders,body[data-state=city]:has(#radar.open) #promptCity,
+body[data-state=city]:has(#radar.open) #speed{visibility:hidden}
+body[data-state=city]:has(#radar.open) #comms{bottom:2.4%;max-width:58%}
+body[data-state=city]:has(#radar.open) #comms b{display:none}
+body #city #radar.open{top:46%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(77vw,68vh);outline:1px solid #96d6ff55;box-shadow:0 0 0 150vmax #030c17aa,0 0 50px #0009}
+#city #countdown{z-index:8}
+@media(max-height:550px) and (orientation:landscape){
+ #countdown{top:3%;left:57%;padding:6px 9px;font-size:12px}
+ body[data-state=ready] #comms{font-size:12px;padding:5px 8px}
+ body #city #radar.open{width:min(52vw,62vh);top:47%}
+ body[data-state=city]:has(#radar.open) #comms{bottom:2%;max-width:54%}
+ body[data-state=city]:has(#radar.open) #countdown{top:2%;left:50%}
+}
+@media(orientation:portrait){
+ body[data-state=ready] #comms{top:calc(var(--top) + 49px);max-width:92%;font-size:13px}
+ #countdown{top:calc(var(--top) + 148px);left:var(--edge);transform:none;font-size:12px;padding:6px}
+ body[data-state=city]:has(#radar.open) #comms{bottom:21%;max-width:91%}
+ body #city #radar.open{top:44%;width:min(77vw,42vh)}
+ body[data-state=city]:has(#radar.open) #countdown{top:calc(var(--top) + 48px)}
+}
+
+body[data-state=city]:has(#radar.open) #comms{z-index:10;color:#f7fbff;background:#040d19ed}
+body[data-state=city]:has(#radar.open) #options{z-index:9}
+body[data-state=loading] #entry{width:min(450px,85vw);padding:26px 32px;background:#050e19ea}
+body[data-state=loading] #entry:after{content:'';display:block;margin:18px auto 0;height:2px;background:linear-gradient(90deg,#ffbf6200,#ffbf62,#ffbf6200);background-size:65% 100%;background-repeat:no-repeat;animation:opening 1.6s ease-in-out infinite}
+@keyframes opening{from{background-position:-175% 50%}to{background-position:280% 50%}}
+@media(prefers-reduced-motion:reduce){body[data-state=loading] #entry:after{animation:none;background-position:center}}
+
+/* Give the action the centre of the screen and the map its own key. */
+#radar{border-radius:12px;border:1px solid #84c5e29a;box-shadow:0 6px 24px #01061092;isolation:isolate}
+#radar:not(.open) .mapTop,#radar:not(.open) .mapLegend{display:none}
+#radar .mapTop,#radar .mapLegend{display:flex;justify-content:space-between;align-items:center;background:#0a1929;color:#def6ff;
+ font:700 13px/1.2 'Segoe UI',sans-serif;padding:12px 14px;letter-spacing:.09em}
+#radar .mapTop span{font-weight:500;letter-spacing:.01em}
+#radar .mapLegend{font-size:clamp(12px,1.58vh,16px);letter-spacing:0;font-weight:500;padding:12px 5%}
+.mapLegend span{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.mapLegend span:before{content:"";width:.64em;height:.64em;background:#ffba55;transform:rotate(45deg)}
+.mapLegend span:nth-child(2):before{background:#ff655c;border-radius:50%}
+.mapLegend #mapRelay:before{background:#62edc1;border-radius:50%}
+body #city #radar.open{top:45%;width:min(76vw,63vh);border-radius:13px}
+body[data-state=city]:has(#radar.open) #comms{bottom:2%;width:max-content;max-width:85vw}
+body[data-state=city]:has(#radar.open) #cityTouch{visibility:hidden}
+body[data-state=city]:has(#radar.open) #countdown{left:var(--edge);top:var(--top);transform:none}
+body[data-state=city]:has(#radar.open) #options{visibility:hidden}
+#orders{border-radius:0 10px 10px 0;padding:14px 19px 15px;width:clamp(300px,27vw,414px)}
+#orders h3{font-size:clamp(21px,1.62vw,30px);line-height:1.2}
+#where{font-size:clamp(14px,1.05vw,19px);line-height:1.39}
+#orders #act{font-size:clamp(12px,.95vw,16px)}
+body[data-state=city]:has(#comms:not([hidden])) #promptCity:not(.needed){visibility:hidden}
+body[data-state=city] #promptCity:not(.needed){display:flex;gap:clamp(10px,1.4vw,24px);font-size:clamp(14px,1vw,18px);
+ background:linear-gradient(90deg,#04102022,#071320ce 18%,#071320ce 82%,#04102022);font-weight:500;bottom:4.8%;width:max-content;max-width:72vw}
+#promptCity span{display:flex;gap:7px;align-items:center}
+#promptCity kbd{font:600 .94em/1.25 'Segoe UI',sans-serif;border:1px solid #e0f6ff75;border-bottom-width:2px;min-width:25px;
+ border-radius:5px;padding:2px 5px;color:#f3fcff;background:#122333e8;white-space:nowrap}
+body[data-state=city] #promptCity.needed{font-size:clamp(16px,1.4vw,23px);padding:9px 20px;border:1px solid #ffcc78;color:#ffe6b3}
+body[data-mode=touch] #cityTouch #use:disabled{visibility:hidden}
+body[data-mode=touch] #cityTouch button{border-radius:50%;box-shadow:0 2px 12px #050d1d80;
+ border:1px solid #c8e8ff9c;background:#071725c9;color:white;font:600 14px/1.1 'Segoe UI',sans-serif}
+body[data-mode=touch] #cityTouch #use{background:#ffc469;color:#061521;border:2px solid #ffe1a3}
+body[data-mode=touch] #cityTouch #low.held{background:#9de2f9;color:#04141f}
+body[data-mode=touch] #cityTouch #low{right:4%;bottom:7%!important;width:72px;height:72px;letter-spacing:.01em}
+body[data-mode=touch] #cityTouch #swap{right:calc(4% + 91px);bottom:7%;width:57px;height:57px}
+body[data-mode=touch] #cityTouch #use{right:calc(4% + 4px);bottom:calc(7% + 88px);width:64px;height:64px}
+body[data-mode=touch] #city #radar:not(.open){width:clamp(94px,22.2vmin,136px);top:calc(var(--top) + 54px);right:4%}
+body[data-mode=touch][data-state=city] #promptCity:not(.needed){display:none}
+body[data-mode=touch][data-state=city] #promptCity.needed{bottom:6%;max-width:42%;font-size:15px;padding:8px}
+body[data-mode=touch][data-state=city]:has(#comms:not([hidden])) #promptCity.needed{bottom:2%}
+@media(max-height:540px) and (orientation:landscape){
+ #orders{padding:8px 11px;max-width:42vw!important;width:max-content}
+ #orders #act{font-size:11px}#orders h3{font-size:17px;margin:3px 0}#where{font-size:12.5px}
+ body[data-mode=touch] #cityTouch #low{width:63px;height:63px}
+ body[data-mode=touch] #cityTouch #use{right:calc(4% + 78px);bottom:calc(7% + 65px);width:58px;height:58px}
+ body[data-mode=touch] #cityTouch #swap{right:calc(4% + 86px);width:52px;height:52px}
+ body #city #radar.open{width:min(55vw,58vh);top:43%}
+ #radar .mapTop,#radar .mapLegend{font-size:11px;padding:7px 8px;gap:4px}
+ #radar .mapLegend span{gap:3px}
+ body[data-state=city]:has(#radar.open) #comms{max-width:92%;bottom:2%;font-size:12px}
+ body[data-mode=touch] #city #radar:not(.open){width:clamp(80px,23vmin,106px);right:4%}
+ body[data-mode=desk][data-state=city] #promptCity:not(.needed){font-size:12px;gap:7px;padding:4px;bottom:4%}
+}
+@media(orientation:portrait){
+ #orders{padding:9px 10px;max-width:55vw}#orders h3{font-size:17px}#where{font-size:13px}#orders #act{font-size:10px}
+ body[data-mode=touch][data-state=city] #promptCity.needed{bottom:24%;max-width:89%}
+ body[data-mode=touch][data-state=city]:has(#comms:not([hidden])) #promptCity.needed{bottom:24%}
+ body #city #radar.open{width:min(90vw,49vh);top:42%}
+ body[data-state=city]:has(#radar.open) #comms{bottom:6%;max-width:91%;width:91%}
+ body[data-mode=touch] #cityTouch #swap{right:calc(4% + 86px)}
+ body[data-mode=desk][data-state=city] #promptCity:not(.needed){display:none}
+}
+
+@media(min-width:921px) and (min-height:540px){
+ body[data-mode=desk][data-state=city]:not(:has(#radar.open)) #comms{bottom:6%;max-width:min(54vw,750px);text-wrap:balance}
+ body[data-mode=desk][data-state=city]:has(#promptCity.needed) #comms{bottom:13.6%}
+}
+@media(orientation:portrait){
+ body[data-mode=touch][data-state=city]:not(:has(#radar.open)) #comms{bottom:calc(7% + 166px);font-size:14px;line-height:1.25;max-width:91%;text-wrap:balance}
+ body[data-mode=touch][data-state=city]:not(:has(#radar.open)):has(#city.interact) #comms{bottom:calc(7% + 166px);width:91%;max-width:91%;left:50%}
+}
+
+body[data-mode=touch] #city.interact #promptCity:not(.alarm){display:none}
+
+/* Keep the preflight views behind a single steady loading slate. */
+body[data-boot] #world,body[data-state=loading] #world{visibility:hidden}
+body[data-boot] #game,body[data-state=loading] #game{
+ background:radial-gradient(ellipse at 70% 20%,#33536b99,transparent 65%),linear-gradient(160deg,#07141f,#102332 62%,#030d16)
+}
+body[data-boot] #start{color:#ffcd87;opacity:1;background:#07131eb8;border-color:#ffbe6970}
+body[data-boot] #start:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid #ffbe694d;border-top-color:#ffbe69;margin-right:10px;animation:booting .95s linear infinite}
+@keyframes booting{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){body[data-boot] #start:before{animation:none}}
+body[data-state=loading] #entry{bottom:50%;transform:translate(-50%,50%);border-top:1px solid #ffbe697c}
+
+/* Keep the camera path clear when the story hands off to a playable actor. */
+body[data-state=city] #entry.handoff{
+ bottom:auto;top:clamp(22px,8vh,80px);left:clamp(16px,5vw,84px);
+ text-align:left;transform:none;padding:5px 14px;border-left:2px solid #ffc179;
+ background:linear-gradient(90deg,#030c18b3,transparent);max-width:74vw;
+ text-shadow:0 2px 6px #000;font-size:clamp(17px,2vw,29px)
+}
+body[data-state=city] #entry.handoff b{font-size:clamp(10px,.84vw,14px);letter-spacing:.18em}
+body[data-state=loading] #entry{opacity:1!important}
+
+body[data-mode=touch] #cityTouch #runFast{right:calc(4% + 87px);bottom:calc(7% + 85px);width:64px;height:64px}
+body[data-mode=touch] #cityTouch #runFast.held{background:#86dbef;color:#071421}
+@media(max-height:490px){body[data-mode=touch] #cityTouch #runFast{right:4%;bottom:calc(7% + 74px);width:58px;height:58px}}
+
+/* Reserve clearance for the entire two-row touch cluster, even on short screens. */
+@media(orientation:portrait){
+ body[data-mode=touch][data-state=city] #city #promptCity.needed.alarm{bottom:calc(7% + 166px)}
+ body[data-mode=touch][data-state=city]:has(#promptCity.alarm:not([hidden])):not(:has(#radar.open)) #comms{bottom:calc(7% + 224px)}
+}
+@media(orientation:landscape) and (max-height:540px){
+ body[data-mode=touch][data-state=city]:not(:has(#radar.open)) #comms{max-width:calc(92vw - 320px);line-height:1.26;font-size:12px}
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07121d"><title>Last Bullet • The Last Call</title>
+<link rel="icon" href="art/mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/BufferGeometryUtils.js"}}</script>
+<link rel="stylesheet" href="city.css">
+<link rel="stylesheet" href="front.css">
+<link rel="stylesheet" href="radar.css">
+<link rel="stylesheet" href="roadfight.css">
+<link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="ops.css">
+<link rel="stylesheet" href="signal.css">
+<link rel="stylesheet" href="tape.css">
+<link rel="stylesheet" href="opening.css">
+<link rel="preload" href="art/gate.jpg" as="image">
+<link rel="preload" href="art/lockup.webp" as="image">
+<link rel="preload" href="art/rooftop.png" as="image"></head>
+<body data-state="menu" data-boot>
+<main id="game">
+<canvas id="world" aria-label="Shelter Six, a rain-soaked evacuation yard"></canvas>
+<div class="grade"></div>
+<section id="menu" aria-label="Main menu">
+ <div class="cover"></div><canvas id="drizzle" aria-hidden="true"></canvas>
+ <div class="mainRail">
+  <h1><img src="art/lockup.webp" alt="Last Bullet" width="1060" height="644"></h1>
+  <div class="subtitle"><span>The Last Call</span></div>
+  <nav id="choices" aria-label="Main menu">
+   <button id="resume" data-icon="resume" hidden disabled>Continue story</button>
+   <button id="start" class="selected" data-icon="play" disabled>Start story</button>
+   <button id="freeRide" data-icon="wheel">Free Ride</button>
+   <button id="watch" data-icon="movie">Watch trailer</button>
+   <button id="set" data-icon="tune">Settings</button>
+   <button id="roll" data-icon="credit">Credits</button>
+  </nav>
+ </div>
+ <div id="legend"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Select</span></div>
+ <div id="place"><i></i><span>Shelter 06</span><ins></ins><time>03:47</time></div>
+</section>
+<div id="loadScreen" role="status" aria-live="polite">
+ <div id="opening">
+  <video poster="art/opening.jpg" playsinline muted preload="auto" aria-label="A guided round flies into the Last Bullet title"></video>
+  <nav aria-label="Opening controls"><button id="introAudio">Enable sound</button><button id="skipOpening">Skip intro ›</button></nav>
+ </div>
+ <div class="introMark"><img src="art/lockup.webp" alt="Last Bullet"></div>
+ <div class="loadBottom">
+  <div id="loadTag">Chapter 01 &nbsp; / &nbsp; Shelter 06</div>
+  <h2 id="loadTitle">The Last Call</h2>
+  <p id="loadLine">One round. A city under lockdown. Your daughter is still inside.</p>
+  <div class="loadBase"><span id="loadStep">Opening the shelter</span><span id="loadNumber">01 / 06</span></div>
+  <div id="rail" aria-hidden="true"><i></i></div>
+ </div>
+</div>
+<dialog id="panel" aria-labelledby="panelTitle">
+ <div class="panelBody">
+  <header><button id="dismiss" aria-label="Back" data-icon="back">Back</button><h2 id="panelTitle">Settings</h2></header>
+  <div id="settingsView" class="scroll" hidden>
+   <div class="controlColumn"><h3>Controls</h3>
+   <div class="switch" aria-label="Control scheme"><button data-mode="desk" data-icon="desktop">Desktop</button><button data-mode="touch" data-icon="touch">Mobile &amp; tablet</button></div>
+   <details id="guideFold" open><summary>Control guide</summary><dl id="keyGuide"></dl></details></div>
+   <div class="soundColumn"><h3>Audio</h3>
+   <div class="slider"><label for="volume">Master</label><input id="volume" type="range" min="0" max="100"><output for="volume"></output></div>
+   <div class="slider"><label for="score">Music</label><input id="score" type="range" min="0" max="100"><output for="score"></output></div>
+   <h3>Display</h3>
+   <button class="setting" id="captions" role="switch">Subtitles</button>
+   <button class="setting" id="kick" role="switch">Impact shake</button>
+   <button id="resetPrefs">Restore defaults</button></div>
+  </div>
+  <div id="briefView" class="scroll" hidden>
+   <p>You’re Lina’s father, covering the evacuation of Shelter Six from a rooftop.</p>
+   <p>ARGUS, the city’s security system, locked down the shelters to protect its servers. It marked everyone inside dead. Its patrols are still armed.</p>
+   <p>Then your daughter calls.</p>
+   <button id="answer" class="cta" data-icon="phone">Answer Lina</button>
+  </div>
+  <div id="rideView" class="scroll" hidden>
+   <p>Escort the last bus, shut down a jammer or race the river circuit. You can also just drive.</p>
+   <p class="keyHints">Press <kbd>J</kbd> for dispatch or <kbd>M</kbd> to set a waypoint.</p>
+   <p class="tapHints">Tap the objective for dispatch or the radar to set a waypoint.</p>
+   <h3>Choose your vehicle</h3>
+   <div class="rideOptions">
+    <button id="rideCar" data-icon="car" data-ride="car">Car</button>
+    <button id="rideBike" data-icon="bike" data-ride="bike">Bike</button>
+   </div>
+   <p class="checkpointNote">Your story checkpoint stays saved.</p>
+  </div>
+  <div id="creditsView" class="scroll" tabindex="0" hidden></div>
+  <button id="moreRows" hidden>Scroll down</button>
+  <div id="movieView" hidden>
+    <video id="movie" controls playsinline preload="none" poster="art/gate.jpg" src="art/Last-Bullet-Trailer.mp4">
+     <track kind="captions" srclang="en" label="English" src="art/trailer.vtt">
+    </video>
+    <div id="movieError" hidden>Trailer unavailable. Please reload the game.</div>
+  </div>
+  <div id="confirmView" hidden>
+    <p>Start at Shelter Six? Completing the first shot will replace your current checkpoint.</p>
+    <button id="fresh" class="cta">Start new story</button>
+    <button id="cancelFresh">Keep current story</button>
+  </div>
+ </div>
+</dialog>
+<section id="cinema" hidden aria-label="The Last Call">
+ <div id="locator" hidden></div>
+ <div id="tape" hidden><span></span><b></b><i></i></div>
+ <div id="subs" aria-live="polite"><b id="speaker"></b><span id="line"></span></div>
+ <button id="skip" aria-label="Skip scene">Skip ›</button>
+</section>
+<section id="hud" hidden>
+ <div id="markers"><div id="ally" aria-label="Protect"><span>✓</span></div><div class="aim" id="c0"><b>1</b></div><div class="aim" id="c1"><b>2</b></div><div class="aim" id="c2"><b>3</b></div></div>
+ <div id="goal"><div class="rings"><i></i><i></i><i></i></div><strong id="progress">0 / 3</strong><span>CORES</span></div>
+ <div id="prompt"><h2>One shot. Hit all three cores.</h2><p id="hint"></p><button id="launch" class="cta">Launch</button></div>
+ <div id="flight" hidden><div id="pad" aria-label="Steer">
+ <button data-key="KeyW" aria-label="Up">&#8593;</button><button data-key="KeyA" aria-label="Left">&#8592;</button><button data-key="KeyS" aria-label="Down">&#8595;</button><button data-key="KeyD" aria-label="Right">&#8594;</button></div><button id="focus"><span>Focus</span><em></em></button><div id="tip"></div></div>
+</section>
+<div id="options"><button id="audio" aria-label="Toggle sound">Sound on</button><button id="expand" aria-label="Enter fullscreen" data-icon="expand">Fullscreen</button><button id="pause" aria-label="Pause" hidden>Ⅱ</button></div>
+<section id="dialog" hidden class="safe">
+ <div><div class="kicker" id="tag"></div><h2 id="result"></h2><p id="reason"></p>
+ <div id="memorial" hidden><span>Shelter Six &nbsp; / &nbsp; Rescue register</span><b>Unit 06</b><i>Rescuer</i></div>
+ <button hidden id="lastSignal">Play Six’s last message</button>
+ <div class="switch" id="pauseswitch" aria-label="Control scheme"><button data-mode="desk">Desktop</button><button data-mode="touch">Mobile &amp; tablet</button></div>
+ <button class="cta" id="next" hidden>Continue</button><button class="cta" id="again">Retry</button><button id="gear" hidden>Loadout</button><button id="pauseSettings" hidden>Settings</button><button id="replay" hidden>Replay ending</button><button id="back">Return to title</button></div>
+</section>
+<div id="city" hidden>
+ <div id="orders"><b id="act"></b><h3 id="task"></h3><span id="where"></span></div>
+ <div id="pin"><i></i><b id="meters"></b></div>
+ <button id="radar" aria-label="Toggle district map"><span class="mapTop">DISTRICT MAP <span>Close &#215;</span></span><canvas width="430" height="430" id="map"></canvas><span class="mapLegend"><span>Destination</span><span>Patrol</span><span id="mapRelay">Relay</span></span></button>
+ <div id="countdown" hidden></div><div id="speed"></div><div id="promptCity"></div>
+ <div id="cityTouch"><div id="stick"><i></i></div><button id="swap">Ride</button><button id="use">Use</button><button id="low">Crouch</button><button id="runFast">Sprint</button></div>
+</div>
+<div id="comms" hidden><b></b><span></span></div>
+<div id="entry" role="status" hidden><b></b><h2></h2></div>
+<section id="error" hidden class="safe"><h2>Unable to open the yard</h2><p id="why"></p><button class="cta" onclick="location.reload()">Reload</button></section>
+</main>
+<script src="./opening.js"></script>
+<script type="module">import('./app.js').catch(e=>{console.error(e);document.body.removeAttribute('data-boot');document.querySelector('#why').textContent='This preview needs a WebGL 2 browser and a local server. '+e.message;document.querySelector('#error').hidden=false})</script>
+</body></html>

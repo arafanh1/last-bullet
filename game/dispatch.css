@@ -1,0 +1,47 @@
+#terminal.nightDeck{width:min(650px,94vw);overflow-x:hidden}
+#terminal.nightDeck section{padding:clamp(16px,4vmin,32px)}
+#terminal.nightDeck header{line-height:1.2;letter-spacing:.1em}
+#terminal.nightDeck .exit{min-width:40px;min-height:36px}
+#terminal.nightDeck h2{margin:.3em 0;font-size:clamp(32px,5vmin,44px)}
+#terminal.nightDeck p{font-size:clamp(14px,2vmin,17px);margin:0 0 16px}
+#terminal.nightDeck .calls{display:grid;gap:8px}
+#terminal.nightDeck .calls button{background:#183042;color:#f1fafb;border:1px solid #557487;display:flex;align-items:center;gap:14px;padding:12px 15px;line-height:1.12;text-transform:none;text-align:left;font-family:var(--copy);letter-spacing:normal}
+#terminal.nightDeck .calls button:hover,#terminal.nightDeck .calls button:focus-visible{background:#23455b;border-color:#ffc973;outline:none;box-shadow:inset 3px 0 #ffbf60}
+#terminal.nightDeck .calls b{background:#0a202c;color:#99ecfc;display:grid;place-items:center;flex:none;min-width:32px;border:1px solid #78b5d8a6;padding:5px;border-radius:4px;font:600 19px var(--rail)}
+#terminal.nightDeck .calls strong{font:600 clamp(19px,2.9vmin,23px)/1.1 var(--rail);letter-spacing:.02em}
+#terminal.nightDeck .calls i{font:500 14px var(--rail);margin-left:10px;color:#a2fad5;white-space:nowrap}
+#terminal.nightDeck .calls small{display:block;letter-spacing:normal;font:400 clamp(14px,1.8vmin,16px)/1.28 var(--copy);margin-top:5px;color:#d5e2e8}
+#terminal.nightDeck footer{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#b5d9e8;margin-top:14px;font:500 15px var(--rail);letter-spacing:.04em}
+#terminal.nightDeck footer button{font:500 17px var(--rail);padding:6px 14px;letter-spacing:.03em;text-transform:none;color:#ffd397;border-color:#ffc87a78}
+#terminal.nightDeck.decoder{width:min(498px,94vw)}
+#terminal.nightDeck.decoder .calls{grid-template-columns:repeat(3,1fr)}
+#terminal.nightDeck.decoder .calls button{display:block;text-align:center;font:600 30px var(--rail);height:clamp(57px,11vmin,85px);outline-offset:-2px;transition:none}
+#terminal.nightDeck.decoder .calls button:focus-visible{outline:1px solid white;box-shadow:none}
+#terminal.nightDeck.decoder .calls button.lit{color:#03131e;border-color:#8cfff4;background:#74ead7;box-shadow:0 0 20px #16ddcb61}
+#terminal.nightDeck.decoder .codeMarks{display:flex;gap:10px;justify-content:center;margin:14px 0}
+#terminal.nightDeck.decoder .codeMarks i{display:block;width:35px;min-height:31px;font:600 24px/1 var(--rail);text-align:center;color:#9cf5dc;border-bottom:2px solid #91cbcc8c}
+#terminal.nightDeck.decoder output{display:block;color:#ffcf86;text-align:center;margin-top:15px;font:500 18px var(--rail)}
+#terminal.nightDeck.decoder footer{justify-content:center}
+#city #orders .log.dispatch{color:#83f6d8}
+@media(max-height:540px){
+ #terminal.nightDeck section{padding:8px 15px}
+ #terminal.nightDeck header{font-size:12px}
+ #terminal.nightDeck .exit{min-height:30px}
+ #terminal.nightDeck h2{font-size:25px;margin:1px 0 6px}
+ #terminal.nightDeck p{font-size:13px;line-height:1.2;margin:0 0 8px}
+ #terminal.nightDeck .calls{gap:4px}
+ #terminal.nightDeck .calls button{gap:10px;padding:6px 10px}
+ #terminal.nightDeck .calls strong{font-size:16px}
+ #terminal.nightDeck .calls small{font-size:12px;margin-top:2px;line-height:1.15}
+ #terminal.nightDeck footer{margin-top:6px;font-size:13px}
+ #terminal.nightDeck footer button{min-height:32px;font-size:15px;padding:5px 10px}
+ #terminal.nightDeck.decoder output{margin-top:8px;font-size:16px}
+ #terminal.nightDeck.decoder .codeMarks{margin:8px 0}
+}
+@media(max-width:490px){
+ #terminal.nightDeck .calls button{padding:10px;gap:9px}
+ #terminal.nightDeck .calls b{min-width:24px;padding:4px}
+ #terminal.nightDeck footer{font-size:13px}
+ #terminal.nightDeck .calls strong{font-size:17px}
+ #terminal.nightDeck .calls small{font-size:13px}
+}

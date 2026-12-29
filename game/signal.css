@@ -1,0 +1,79 @@
+#dialog #memorial{display:grid;max-width:390px;grid-template-columns:1fr auto;align-items:center;border-block:1px solid #bbced64d;margin:0 0 20px;padding:14px 0;color:#e6e7e5;font:600 25px var(--rail)}
+#dialog #memorial span{grid-column:1/-1;font:600 13px var(--rail);color:#93cdda;text-transform:uppercase;letter-spacing:.13em;margin-bottom:6px}
+#dialog #memorial i{font:500 16px var(--copy);color:#ffc876}
+#dialog #lastSignal{display:block;position:relative;width:min(325px,100%);color:#ffe0b7;padding-right:60px;text-align:left;background:#48677538;border:1px solid #8fa9b46b;letter-spacing:.02em}
+#dialog #lastSignal:after{content:"";height:12px;width:4px;background:currentColor;box-shadow:8px -2px,16px 0;position:absolute;right:38px;top:calc(50% - 6px)}
+#dialog #lastSignal.echo:after{animation:echo 610ms 3}
+@keyframes echo{0%,9%,85%,100%{transform:scaleY(.45);opacity:.45}21%{transform:scaleY(1.6);opacity:1}}
+#dialog #memorial[hidden],#dialog #lastSignal[hidden]{display:none}
+body[data-mode=touch] #city #speed{display:block;position:absolute;top:calc(var(--top) + 56px + clamp(102px,24vmin,148px));right:4%;bottom:auto;border-radius:3px;text-align:right;line-height:1.2;font:600 12px/1.25 var(--rail);letter-spacing:.07em;color:#fff;background:#04131de0;padding:5px 8px;z-index:1}
+body[data-mode=touch] #speed::first-line{color:#ffce8c}
+body[data-mode=touch] #city #speed.fast{color:#95ffe7;border-left:2px solid #84ffcf}
+body[data-mode=touch] #city #speed.fast::first-line{color:#95ffe7}
+body[data-mode=touch] #city #speed.sensor:not(.fast){border-left:2px solid #ffc062}
+body[data-mode=touch] #city #promptCity.needed:not(.alarm){background:#071828e6;border-left:2px solid #ffc56a}
+@media (max-height:540px) and (orientation:landscape){
+ body[data-mode=touch] #city #speed{top:var(--top);right:calc(4% + 110px);padding:4px 8px;font-size:11px}
+ body[data-mode=touch][data-state=city]:has(#promptCity.needed:not([hidden])):not(:has(#radar.open)) #comms{bottom:calc(5% + 62px);max-width:min(54vw,calc(100vw - 272px));left:47%;font-size:12px;line-height:1.15}
+ body[data-mode=touch] #city #promptCity.needed{bottom:5%;left:46%;width:max-content;max-width:min(44vw,calc(100vw - 333px));padding:6px 9px;font-size:12px;line-height:1.14}
+ body[data-mode=touch] #city #orders{max-width:37vw}
+}
+@media(max-height:610px){
+ body[data-state=ending] #dialog #memorial{margin:0 0 8px;padding:6px 0;font-size:18px}
+ body[data-state=ending] #dialog #memorial span{display:none}
+ body[data-state=ending] #dialog #tag{margin-bottom:4px}
+ body[data-state=ending] #dialog #result{font-size:clamp(24px,7vh,41px);margin-bottom:4px}
+ body[data-state=ending] #dialog button{min-height:34px;margin:4px 0}
+ body[data-state=ending] #dialog #reason{font-size:14px;margin-bottom:7px}
+ body[data-state=ending] #dialog{overflow:auto;justify-content:safe center}
+}
+
+@media(orientation:portrait){
+ body[data-mode=touch] #city #countdown{top:calc(var(--top) + 104px + clamp(102px,24vmin,148px));right:4%;left:auto;transform:none;font:600 13px/1.25 var(--rail);padding:6px 8px}
+ body[data-mode=touch] #city #speed{min-width:98px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body[data-mode=touch] #city #promptCity.needed{left:calc(50% - 48px);max-width:min(44vw,calc(92vw - 326px))}
+}
+
+#terminal.withPhoto{width:min(820px,94vw)}
+#terminal.withPhoto form{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;column-gap:24px}
+#terminal.withPhoto form>:is(header,h2,p){grid-column:1/-1}
+#terminal .rosterPhoto{margin:0;position:relative;grid-area:4/1/6/2;border:1px solid #8eb0be7d;background:#030b12;overflow:hidden}
+#terminal .rosterPhoto img{display:block;width:100%;height:auto}
+#terminal .rosterPhoto figcaption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#010916f2);padding:19px 12px 7px;color:#fff;font:500 13px var(--rail);letter-spacing:.12em;text-transform:uppercase}
+#terminal.withPhoto aside{margin:6px 0}
+#terminal .circuit{margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#759fb53b;border:1px solid #7097a44d}
+#terminal .circuit div{display:grid;gap:5px;background:#081a26;padding:13px 9px;align-content:space-between}
+#terminal .circuit span{text-transform:uppercase;letter-spacing:.05em;color:#b6c9d4;font:500 13px var(--rail)}
+#terminal .circuit b{font:500 20px var(--rail);color:#96eedc}
+#terminal .circuit div:nth-child(2) b,#terminal .circuit.shutdown b{color:#ffb673}
+#terminal .circuit.shutdown div:nth-child(2) b{color:#96eedc}
+#terminal .circuit button{grid-column:1/-1;background:#081720;color:#aee4f5;font:500 15px var(--copy);border:none;cursor:pointer}
+#terminal .circuit button:hover,#terminal .circuit button:focus-visible{color:#ffe0a7;background:#153447}
+@media(max-width:570px) and (orientation:portrait){
+ #terminal.withPhoto form{display:block}
+ #terminal .rosterPhoto{width:min(100%,39vh);margin:auto auto 12px}
+ #terminal .circuit b{font-size:17px}
+}
+@media(max-height:500px){
+ #terminal.withPhoto form{column-gap:14px;grid-template-columns:42% minmax(0,1fr)}
+ #terminal.withPhoto header,#terminal.sacrifice header{height:32px}
+ #terminal .rosterPhoto img{height:min(46vh,175px);object-fit:contain}
+ #terminal .rosterPhoto figcaption{display:none}
+ #terminal.withPhoto form h2,#terminal.sacrifice h2{font-size:23px}
+ #terminal.withPhoto p,#terminal.sacrifice p{font-size:14px}
+ #terminal.withPhoto .answers button{min-height:36px}
+ #terminal.sacrifice{width:min(760px,96vw)}
+ #terminal.sacrifice:not(.verified) form{display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:14px;align-items:center}
+ #terminal.sacrifice form>:is(header,h2,p){grid-column:1/-1}
+ #terminal .circuit{margin:0}
+ #terminal .circuit span{font-size:11px}
+ #terminal .circuit div{padding:7px}
+ #terminal .circuit button{min-height:36px}
+}
+
+#city.rfLock:not(.rfZoom) #pin.atEdge{opacity:1}
+#tip.aligned{color:#affee7}
+#terminal .answers button b{background:#112d40;color:#b5e9ff;border-color:#42637a}
+#terminal .answers button:is(:focus,:focus-visible,:hover) b,#terminal.verified .answers button b{background:#13202b;color:#fff1cf;border-color:#13202b}

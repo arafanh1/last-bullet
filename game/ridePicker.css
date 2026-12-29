@@ -1,0 +1,17 @@
+#ridePicker{width:min(94vw,740px);max-height:95dvh;overflow:auto;padding:0;margin:auto;color:#f4f9ff;background:linear-gradient(136deg,#102534fa,#060f19fc);border:1px solid #75adc64a;border-top:3px solid #ffb047;box-shadow:0 18px 96px #010409e0}
+#ridePicker::backdrop{background:#030a11b8;backdrop-filter:blur(9px)}
+#ridePicker article{padding:clamp(15px,3vw,32px)}
+#ridePicker header,#ridePicker strong{font:600 clamp(12px,1.8vw,15px) var(--rail);letter-spacing:.09em;color:#ffbf6a;text-transform:uppercase}
+#ridePicker h2{font:600 clamp(32px,5vw,50px)/1 var(--rail);margin:9px 0 19px;text-transform:uppercase}
+#ridePicker section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,17px)}
+#ridePicker button{display:grid;justify-items:start;gap:5px;text-align:left;text-transform:none;padding:clamp(10px,1.75vw,17px);color:#eefaff;background:radial-gradient(ellipse at 50% 46%,#305671,#091d2dc7 68%);border:1px solid #87b8d557;transition:border-color .15s}
+#ridePicker button:is(:hover,:focus-visible){border-color:#ffbd61;outline:1px solid #ffbd61}
+#ridePicker span{display:flex;align-items:center;gap:10px;font:600 clamp(23px,3vw,31px) var(--rail);letter-spacing:0}
+#ridePicker kbd{font:600 15px var(--rail);padding:2px 8px;border:1px solid #84c0d879;color:#b9eaff}
+#ridePicker i{width:100%;height:min(25dvh,20vw,157px);background:center/contain no-repeat;filter:drop-shadow(0 8px 5px #0009)}
+#ridePicker [data-ride=car] i{background-image:url("art/ride-car.webp")}
+#ridePicker [data-ride=bike] i{background-image:url("art/ride-bike.webp")}
+#ridePicker small,#ridePicker footer{font:500 clamp(13px,1.75vw,16px)/1.2 var(--copy);color:#cedfe9;letter-spacing:0}
+#ridePicker footer{margin-top:18px}
+body[data-mode=touch] #ridePicker kbd{display:none}
+@media(max-height:470px){#ridePicker article{padding:10px 17px}#ridePicker h2{font-size:27px;margin:4px 0 8px}#ridePicker footer{margin-top:10px}#ridePicker button{padding:9px;gap:3px}#ridePicker i{height:22dvh}}

@@ -1,0 +1,45 @@
+/* Shelter archive, superimposed only in the epilogue. */
+#tape{position:absolute;left:5vw;bottom:19%;pointer-events:none;font:600 clamp(12px,1.2vw,18px) var(--rail);text-transform:uppercase;letter-spacing:.12em;display:grid;grid-template-columns:auto auto;gap:3px 18px;align-items:center;color:#f9deba;text-shadow:0 1px 4px #000;padding:10px 14px;border-inline-start:2px solid currentColor;background:linear-gradient(90deg,#050913ed,#05111cd1)}
+#tape[hidden]{display:none}
+#tape i{display:block;grid-column:1/-1;height:2px;background:linear-gradient(90deg,currentColor var(--scan),#feffff35 var(--scan))}
+#tape b{font-weight:600;color:white}
+#tape[data-light="free"]{color:#97fbe6}
+#cinema.archive #locator{color:#cee7ed;border-color:#7ccfd7;background:#08111cc9}
+#cinema.archive #locator:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#ed8666;margin:0 9px 1px 0}
+#cinema.archive{background:repeating-linear-gradient(0deg,#00131f0c 0 1px,transparent 1px 4px),linear-gradient(#081621cf,transparent 23%,transparent 64%,#020509d6)}
+#dialog #replay[hidden]{display:none}
+@media(max-width:680px),(max-height:490px){
+ #tape{bottom:auto;top:19%;gap:2px 9px;font-size:11px;letter-spacing:.045em;padding:5px 9px}
+ #cinema.archive #locator{top:10%;font-size:10px}
+ body[data-state=ending] #dialog #reason{margin:6px 0 10px}
+ body[data-state=ending] #dialog button{min-height:39px;padding-block:6px}
+ body[data-state=ending] #dialog>div{max-height:95dvh;overflow:auto}
+}
+
+#gear[hidden]{display:none}
+#armory{font-family:var(--copy);margin:auto;padding:0;width:min(94vw,560px);max-height:94dvh;overscroll-behavior:contain;color:#e8f2f7;background:linear-gradient(147deg,#102939fa,#050e19fa);border:1px solid #8ea8b755;border-top:3px solid #ffb246;box-shadow:0 14px 80px #010c17d6}
+#armory::backdrop{background:#020b15a1;backdrop-filter:blur(7px)}
+#armory article{padding:clamp(14px,3.6vw,30px)}
+#armory header,#armory article div button{display:flex;align-items:center;justify-content:space-between}
+#armory header,#armory button span{text-transform:uppercase;font:600 14px var(--rail);letter-spacing:.12em;color:#fcc16e}
+#armory .exit{padding:0 5px;font-size:22px;min-height:32px;background:none;color:white}
+#armory h2{font:600 clamp(31px,5vh,47px) var(--rail);text-transform:uppercase;margin:0}
+#armory p,#armory footer{font:500 15px/1.3 var(--copy);margin:10px 0 13px;color:#b6cbd7}
+#armory footer{margin:14px 0 0;font-size:14px}
+#armory article div button{cursor:pointer;width:100%;margin:7px 0;flex-wrap:wrap;gap:5px;padding:13px;border:1px solid #9cb6cc55;color:#e7f6ff;background:#13293688;letter-spacing:0;text-transform:none;text-align:left}
+#armory button strong{font:600 22px var(--rail)}
+#armory button small{display:block;flex-basis:100%;font:500 15px/1.25 var(--copy);color:#c4d9e9}
+#armory div button[aria-pressed=true]{border-color:#8adcc6;background:#184a4577}
+#armory div button[aria-pressed=true] span{color:#a3f6d7}
+#armory div button:disabled{cursor:default;opacity:.69}
+#armory div button:enabled:is(:hover,:focus-visible){box-shadow:0 0 0 2px #ffb246;outline:0}
+@media(max-height:530px) and (min-width:530px){
+ #armory article{padding:10px 17px}
+ #armory article>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ #armory article div button{align-content:start;gap:8px;margin:0;padding:9px}
+ #armory article div button span{font-size:12px;flex-basis:100%}
+ #armory p,#armory footer{margin:6px 0}
+ body[data-state=pause] #dialog>div{max-height:92dvh;overflow:auto}
+}
+
+#cinema #skip{min-height:42px;min-width:72px;font-size:clamp(13px,1.1vw,18px)}
